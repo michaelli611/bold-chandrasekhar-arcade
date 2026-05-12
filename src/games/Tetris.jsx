@@ -139,6 +139,21 @@ const Tetris = ({ onMainMenu }) => {
       }
     }
 
+    function pieceHardDrop() {
+      while (!collide(board, currentPiece)) {
+        currentPiece.pos.y++;
+      }
+      currentPiece.pos.y--;
+      merge(board, currentPiece);
+      sweep();
+      currentPiece = createPiece();
+      if (collide(board, currentPiece)) {
+        setScore(currentScore);
+        setGameOver(true);
+      }
+      dropCounter = 0;
+    }
+
     function sweep() {
       let rowCount = 0;
       outer: for (let y = ROWS - 1; y >= 0; --y) {
@@ -191,6 +206,8 @@ const Tetris = ({ onMainMenu }) => {
         pieceDrop();
       } else if (e.key === 'ArrowUp') {
         pieceRotate();
+      } else if (e.key === ' ') {
+        pieceHardDrop();
       }
     };
 
